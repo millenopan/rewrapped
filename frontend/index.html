@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/story.css">
+<link rel="stylesheet" href="/static/css/extras.css">
+<link rel="stylesheet" href="/static/css/import.css">
+</head>
+<body>
+
+<!-- story player -->
+<div class="story" id="story" aria-hidden="true" role="dialog" aria-label="Your story">
+  <div class="story-backdrop" id="story-backdrop"></div>
+  <div class="story-frame" id="story-frame">
+    <div class="story-progress" id="story-progress"></div>
+    <div class="story-top">
+      <span class="story-brand">Rewrapped <b id="story-year"></b></span>
+      <button class="story-btn" id="story-sound" aria-pressed="false" title="Sound (M)"></button>
+      <button class="story-btn" id="story-close" title="Close (Esc)" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="story-stage" id="story-stage"></div>
+    <div class="story-paused" id="story-paused">Paused</div>
+    <div class="story-bottom">
+      <button class="story-pill" id="story-skip" title="Show the whole scene now (S)">Skip ahead</button>
+    </div>
+  </div>
+  <button class="story-side prev" id="story-prev" aria-label="Previous scene">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="story-side next" id="story-next" aria-label="Next scene">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="story-keys">← → or tap to move · hold to pause · S skip ahead · M sound · Esc close</div>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero">Re<span>wrapped</span></a>
+  <nav class="years" id="years" aria-label="Year"></nav>
+  <button class="icon-btn" id="dash-sound" title="Song previews: hold on a song or artist for a second (M)"></button>
+  <button class="play" id="play" aria-label="Play the story"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Play the story</span></button>
+</header>
+
+<section class="splash" id="hero"></section>
+
+<main id="top">
+
+  <nav class="toc" id="toc" aria-label="Sections">
+    <a href="#s-top">Top</a><a href="#s-time">Timeline</a><a href="#s-discovery">Discovery</a>
+    <a href="#s-habits">Habits</a><a href="#s-you">You</a><a href="#s-method">Method</a>
+  </nav>
+
+  <section class="sec" id="s-top">
+    <div class="sec-head">
+      <h2>The top of <span class="yl"></span></h2>
+      <div class="controls">
+        <div class="seg" id="top-kind" role="group" aria-label="Show">
+          <button type="button" data-v="tracks" class="on" aria-pressed="true">Songs</button><button type="button" data-v="artists" aria-pressed="false">Artists</button><button type="button" data-v="albums" aria-pressed="false">Albums</button>
+        </div>
+        <div class="seg" id="top-metric" role="group" aria-label="Rank by">
+          <button type="button" data-v="top" class="on" aria-pressed="true" title="Plays and minutes together">Top</button><button type="button" data-v="plays" aria-pressed="false">Plays</button><button type="button" data-v="minutes" aria-pressed="false">Minutes</button>
+        </div>
+        <button type="button" class="share-btn" data-share="top" hidden title="Share a card of your top list" aria-label="Share a card of your top list"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <ol class="toplist" id="toplist"></ol>
+    <div class="toplist-foot"><button class="link" id="top-more">Show top 25</button><span class="note" id="top-note"></span></div>
+  </section>
+
+
+  <section class="sec" id="s-time">
+    <div class="sec-head"><h2 id="time-title">Your year in time</h2></div>
+
+    <div class="sub-head"><h3 class="sub-h" id="months-title">Month by month</h3><p class="lede" id="months-lede"></p></div>
+    <div class="phases" id="phases"></div>
+    <div class="months" id="months"></div>
+
+    <div class="sub-head"><h3 class="sub-h">Moments</h3></div>
+    <div class="grid g3" id="moments"></div>
+
+    <div class="sub-head"><h3 class="sub-h">When you listen</h3><p class="lede" id="rhythm-lede"></p></div>
+    <div class="card" id="cal-card"><h3>Every day</h3><div id="c-cal"></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>Hour of day</h3><div id="c-hours"></div></div>
+      <div class="card"><h3>Day of week</h3><div id="c-weekdays"></div></div>
+    </div>
+    <div class="card"><h3 id="c-span-title">Month by month</h3><div id="c-span"></div></div>
+    <div id="year-compare"></div>
+  </section>
+
+  <section class="sec" id="s-discovery">
+    <div class="sec-head"><h2>New, and back again</h2><p class="lede" id="disc-lede"></p></div>
+    <div class="grid g3" id="disc-stats"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Best new finds</h3><div id="disc-new" class="rows"></div></div>
+      <div class="card"><h3>Comebacks <small>silent for 2+ years, then played again</small></h3><div id="disc-back" class="rows"></div></div>
+    </div>
+    <div class="grid g2" id="rarity-wrap" hidden>
+      <div class="card"><h3>Rarest favourites</h3><div id="rare" class="rows"></div></div>
+      <div class="card"><h3>Your most mainstream</h3><div id="mainstream" class="rows"></div><p class="note" id="rare-note"></p></div>
+    </div>
+    <div class="grid g2" id="rotation-wrap">
+      <div class="card"><h3>Joined your top 50</h3><div id="rot-in" class="chips"></div></div>
+      <div class="card"><h3>Dropped out of your top 50</h3><div id="rot-out" class="chips"></div></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="s-habits">
+    <div class="sec-head"><h2>How you listen</h2><p class="lede" id="habits-lede"></p></div>
+    <div class="grid g4" id="habit-stats"></div>
+    <div class="card"><h3>Where you listened</h3>
+      <div class="places"><div id="c-trips"></div><div class="places-c"><h4 class="places-h">Minutes by country</h4><div id="c-countries"></div></div></div>
+      <p class="note" id="c-trips-note"></p></div>
+    <div class="card"><h3>Who got your time</h3><div id="c-concentration"></div></div>
+  </section>
+
+  <section class="sec" id="s-you">
+    <div class="sec-head"><h2>Who you are</h2><p class="lede">A listening personality, from the habits where you stand out the most.</p></div>
+    <div class="card"><div id="who" class="who"></div>
+      <h3 class="types-h">Your traits <small>how far each habit is from a typical listener</small></h3>
+      <p class="note types-note">“Typical” and “stand-out” are rough benchmarks we picked to compare against, not measured averages of Spotify listeners.</p>
+      <div id="types" class="types"></div>
+      <div class="toplist-foot"><button type="button" class="link" id="types-more"></button><span class="note" id="types-note"></span></div></div>
+  </section>
+
+
+
+  <section class="sec" id="s-method">
+    <div class="sec-head"><h2>How these numbers are counted</h2></div>
+    <div class="grid g2">
+      <div class="card prose" id="method"></div>
+      <div class="card"><h3>What Spotify's own Wrapped would have counted</h3><div id="audit"></div></div>
+    </div>
+    <div id="wrapped-vs"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="foot-meta"></span> · <a href="/review">Check artwork</a> · <button type="button" class="link foot-link" id="rebuild" hidden title="Read your export again and rebuild the stats">Rebuild</button><span class="foot-sep" aria-hidden="true"> · </span><button type="button" class="link foot-link" id="quit" hidden title="Stop the Rewrapped app running on this computer">Stop Rewrapped</button><span class="foot-sep" id="quit-sep" hidden aria-hidden="true"> · </span>Runs only on this computer.
+  <p class="foot-legal">Not affiliated with, endorsed by or connected to Spotify. Spotify and Wrapped are trademarks of Spotify AB.</p>
+</footer>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/artist.js"></script>
+<script src="/static/js/compare.js"></script>
+<script src="/static/js/share.js"></script>
+<script src="/static/js/import.js"></script>
+<script src="/static/js/worldmap.js"></script>
+<script src="/static/js/ambient.js"></script>
+<script src="/static/js/story.js"></script>
+<script src="/static/js/preview.js"></script>
+<script src="/static/js/mood.js"></script>
+</body>
+</html>

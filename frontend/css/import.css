@@ -1,0 +1,194 @@
+/* Rewrapped — first-run import, rebuild progress (import.js) */
+
+html.imp-lock { overflow: hidden; }
+
+.imp {
+  position: fixed; inset: 0; z-index: 500; display: none;
+  overflow-y: auto; overscroll-behavior: contain; isolation: isolate;
+  background: var(--bg, #0f0f0f); color: var(--text, #fff);
+}
+.imp.on { display: block; animation: imp-fade 0.35s ease; }
+@keyframes imp-fade { from { opacity: 0; } }
+
+.imp-bg { position: fixed; inset: -10%; z-index: -1; filter: blur(10px); pointer-events: none; }
+.imp-bg i { position: absolute; border-radius: 50%; animation: drift 16s ease-in-out infinite alternate; }
+.imp-bg i:nth-child(1) { width: 60vmax; height: 46vmax; left: -8%; top: -20%;
+  background: radial-gradient(closest-side, rgba(29, 185, 84, 0.26), transparent); }
+.imp-bg i:nth-child(2) { width: 52vmax; height: 40vmax; right: -12%; top: 0;
+  background: radial-gradient(closest-side, rgba(58, 166, 217, 0.2), transparent); animation-duration: 19s; }
+.imp-bg i:nth-child(3) { width: 70vmax; height: 40vmax; left: 15%; bottom: -28%;
+  background: radial-gradient(closest-side, rgba(42, 183, 202, 0.14), transparent); animation-duration: 23s; }
+
+.imp-x {
+  position: fixed; top: 1rem; right: clamp(1rem, 4vw, 2.5rem); z-index: 2;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.06); color: var(--text-2);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.imp-x:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+
+.imp-in {
+  min-height: 100%; width: min(1060px, 100%); margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(4.5rem, 10vh, 6.5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+.imp-brand {
+  position: absolute; top: 1.35rem; left: clamp(1rem, 4vw, 2.5rem);
+  font: 800 1.25rem/1 var(--display); letter-spacing: -0.02em;
+}
+.imp-brand span { color: var(--accent-hi); }
+
+.imp-view { text-align: center; animation: rise 0.55s ease backwards; }
+.imp-title {
+  font: 800 clamp(2.4rem, 6.4vw, 4.8rem)/1 var(--display); letter-spacing: -0.045em;
+  margin: 0.8rem auto 0.9rem; max-width: 15ch; text-wrap: balance;
+}
+.imp-sub { color: var(--text-2); font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 40rem; margin: 0 auto; text-wrap: pretty; }
+.imp-kicker-warn { color: #f3a46b; }
+
+/* start: steps + drop zone */
+.imp-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem;
+  margin-top: clamp(2rem, 5vh, 3rem); text-align: left;
+}
+.imp-card {
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius); backdrop-filter: blur(10px);
+}
+.imp-steps { padding: 1.4rem 1.5rem 1.5rem; }
+.imp-steps h2 { font: 700 1.2rem/1.2 var(--display); letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+.imp-steps ol { list-style: none; counter-reset: s; display: grid; gap: 0.7rem; }
+.imp-steps li {
+  counter-increment: s; position: relative; padding-left: 2.3rem;
+  color: var(--text-2); font-size: 0.95rem; line-height: 1.45;
+}
+.imp-steps li::before {
+  content: counter(s); position: absolute; left: 0; top: -0.05rem;
+  width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(30, 215, 96, 0.14); color: var(--accent-hi); font-weight: 700; font-size: 0.8rem;
+}
+.imp-steps b { color: var(--text); font-weight: 600; }
+.imp-steps a { color: var(--accent-hi); text-underline-offset: 3px; }
+.imp-steps a:hover { color: #3be477; }
+
+.imp-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 0.35rem; min-height: 260px; padding: 1.6rem; cursor: pointer;
+  border: 2px dashed rgba(255, 255, 255, 0.18); border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.imp-drop:hover, .imp-drop:focus-visible { border-color: rgba(30, 215, 96, 0.6); background: rgba(30, 215, 96, 0.05); }
+.imp-drop.over { border-color: var(--accent-hi); background: rgba(30, 215, 96, 0.1); transform: scale(1.015); }
+.imp-drop-icon {
+  width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 0.5rem; border-radius: 50%;
+  background: var(--accent-hi); color: #04140a; box-shadow: 0 0 32px rgba(30, 215, 96, 0.3);
+  transition: transform 0.2s ease;
+}
+.imp-drop:hover .imp-drop-icon, .imp-drop.over .imp-drop-icon { transform: translateY(-3px); }
+.imp-drop b { font: 700 1.15rem/1.25 var(--display); }
+.imp-drop-or { color: var(--text-2); font-size: 0.95rem; }
+.imp-drop-or u { text-underline-offset: 3px; text-decoration-color: var(--text-3); }
+.imp-drop small { color: var(--text-3); font-size: 0.8rem; margin-top: 0.6rem; max-width: 26ch; }
+
+/* work: stages + bar */
+.imp-stages {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.4rem;
+  margin: 2rem auto 1.4rem; color: var(--text-3); font-weight: 600; font-size: 0.92rem;
+}
+.imp-stages li { display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; }
+.imp-dot {
+  width: 1.15rem; height: 1.15rem; border-radius: 50%; flex: none; position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.18); transition: border-color 0.3s ease, background 0.3s ease;
+}
+.imp-stages li.now { color: var(--text); }
+.imp-stages li.now .imp-dot { border-color: var(--accent-hi); border-right-color: transparent; animation: imp-spin 0.9s linear infinite; }
+.imp-stages li.done { color: var(--text-2); }
+.imp-stages li.done .imp-dot { border-color: var(--accent-hi); background: var(--accent-hi); }
+.imp-stages li.done .imp-dot::after {
+  content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 7px;
+  border: solid #04140a; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+@keyframes imp-spin { to { transform: rotate(360deg); } }
+
+.imp-bar {
+  width: min(520px, 100%); height: 8px; margin: 0 auto; border-radius: 999px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+.imp-bar i {
+  display: block; height: 100%; width: 2%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-hi), var(--teal));
+  box-shadow: 0 0 16px rgba(30, 215, 96, 0.45); transition: width 0.5s ease;
+}
+.imp-bar.indet i { width: 32%; animation: imp-slide 1.3s ease-in-out infinite; }
+@keyframes imp-slide { from { transform: translateX(-110%); } to { transform: translateX(330%); } }
+.imp-detail { color: var(--text-2); margin-top: 1rem; min-height: 1.55em; font-variant-numeric: tabular-nums; }
+.imp-hint { color: var(--text-3); font-size: 0.84rem; margin-top: 0.4rem; }
+.imp-early { margin-top: 1.6rem; box-shadow: 0 0 32px rgba(30, 215, 96, 0.3); }
+
+/* done / error */
+.imp-check {
+  width: 84px; height: 84px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent-hi); color: #04140a; box-shadow: 0 0 48px rgba(30, 215, 96, 0.4);
+  animation: imp-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+@keyframes imp-pop { from { transform: scale(0.4); opacity: 0; } }
+.imp-err { color: var(--text); }
+.imp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.8rem; }
+.imp-actions .play { padding: 0.7rem 1.3rem; font-size: 0.95rem; }
+.imp-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: var(--text);
+  border-radius: 999px; padding: 0.68rem 1.2rem; font-weight: 600; font-size: 0.95rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.imp-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.3); }
+
+/* rebuild confirmation */
+.imp-modal {
+  position: fixed; inset: 0; z-index: 510; display: grid; place-items: center; padding: 1rem;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px); animation: imp-fade 0.2s ease;
+}
+.imp-dialog {
+  width: min(460px, 100%); padding: 1.6rem 1.6rem 1.4rem; border-radius: var(--radius);
+  background: var(--card-2); border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  animation: rise 0.3s ease backwards;
+}
+.imp-dialog h2 { font: 700 1.4rem/1.2 var(--display); letter-spacing: -0.02em; }
+.imp-dialog p { color: var(--text-2); margin-top: 0.6rem; font-size: 0.95rem; }
+.imp-dialog .imp-dlg-alt { font-size: 0.88rem; color: var(--text-3); }
+.imp-dialog .imp-dlg-alt .link { font-size: inherit; color: var(--text-2); padding: 0; }
+.imp-dialog .imp-dlg-alt .link:hover { color: var(--text); }
+.imp-dialog .imp-actions { justify-content: flex-end; margin-top: 1.4rem; }
+
+/* background job pill */
+.imp-pill {
+  position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 460; max-width: min(440px, calc(100vw - 2.4rem));
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.55rem 0.55rem 1rem;
+  background: rgba(35, 35, 35, 0.92); border: 1px solid var(--line); border-radius: 999px;
+  backdrop-filter: blur(12px); box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem; font-weight: 600; animation: rise 0.35s ease backwards;
+}
+.imp-pill-t { flex: 1; min-width: 0; }
+.imp-spin {
+  width: 14px; height: 14px; flex: none; border-radius: 50%;
+  border: 2px solid var(--accent-hi); border-right-color: transparent; animation: imp-spin 0.9s linear infinite;
+}
+.imp-pill-b {
+  border: 0; border-radius: 999px; padding: 0.35rem 0.85rem; background: var(--accent-hi); color: #04140a;
+  font-weight: 700; font-size: 0.82rem;
+}
+.imp-pill-x {
+  border: 0; background: transparent; color: var(--text-3); width: 26px; height: 26px; border-radius: 50%;
+  font-size: 1.1rem; line-height: 1;
+}
+.imp-pill-x:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 760px) {
+  .imp-grid { grid-template-columns: minmax(0, 1fr); }
+  .imp-drop { min-height: 200px; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imp-bg i, .imp-stages li.now .imp-dot, .imp-spin { animation: none; }
+  .imp.on, .imp-view, .imp-modal, .imp-dialog, .imp-pill, .imp-check { animation: none; }
+  .imp-bar.indet i { animation: none; width: 100%; opacity: 0.5; }
+}

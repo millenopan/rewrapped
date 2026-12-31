@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check artwork · Rewrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/base.css">
+<style>
+  .rv-head { padding: 2.5rem 0 1rem; }
+  .rv-head h1 { font: 800 2.4rem/1.05 var(--display); letter-spacing: -0.03em; }
+  .rv-head p { color: var(--text-2); max-width: 70ch; margin-top: 0.5rem; }
+  .rv-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 1.4rem; position: sticky; top: 58px; z-index: 5; background: var(--bg); padding: 0.6rem 0; }
+  .rv-bar input[type=search] { flex: 1; min-width: 200px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem; color: var(--text); font: inherit; }
+  .rv-count { color: var(--text-3); font-size: 0.85rem; }
+  .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.9rem; }
+  .rv { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .rv .art { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }
+  .rv .art.round { border-radius: 50%; }
+  .rv .art-ph { font-size: 2.4rem; }
+  .rv .n { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv .s { color: var(--text-2); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv .meta { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .badge { font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--card-2); color: var(--text-2); }
+  .badge.fix { background: color-mix(in oklab, var(--accent-2) 25%, var(--card)); color: var(--text); }
+  .badge.miss { background: color-mix(in oklab, var(--accent) 30%, var(--card)); color: var(--text); }
+  .rv .acts { display: flex; gap: 0.4rem; margin-top: auto; }
+  .rv .acts button { flex: 1; border: 1px solid var(--line); background: var(--card-2); border-radius: 8px; padding: 0.3rem; font-size: 0.78rem; color: var(--text-2); }
+  .rv .acts button:hover { color: var(--text); border-color: var(--text-3); }
+  .rv form { display: grid; gap: 0.35rem; }
+  .rv form input { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.5rem; color: var(--text); font: inherit; font-size: 0.78rem; }
+  .rv form .err { color: #ff9b87; font-size: 0.75rem; }
+  .rv form .hint { color: var(--text-3); font-size: 0.72rem; }
+  .back svg { flex: none; }
+  @media (max-width: 640px) {
+    .topbar .play.back span { display: inline; }
+    .topbar .play.back { padding: 0.5rem 0.9rem 0.5rem 0.7rem; font-size: 0.85rem; }
+    .rv-head { padding-top: 1.6rem; }
+    .rv-head h1 { font-size: 1.9rem; }
+  }
+  @media (max-width: 480px) {
+    .rv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .rv { padding: 0.5rem; }
+    .rv .acts { flex-wrap: wrap; }
+    .rv .acts button { min-width: 0; }
+    .rv-bar .seg button { padding: 0.36rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">Re<span>wrapped</span></a>
+  <nav class="years" aria-hidden="true"></nav>
+  <a class="play back" href="/" style="text-decoration:none"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to dashboard</span></a>
+</header>
+<main>
+  <div class="rv-head">
+    <h1>Check artwork</h1>
+    <p>Every cover and photo is looked up by the exact Spotify ID from your history, so mismatches should be rare. If one looks wrong, open the right song, album or artist in Spotify, choose Share → Copy link, and paste it here. Fixes are saved to <code>data/overrides.json</code> and survive rebuilds.</p>
+  </div>
+  <div class="rv-bar">
+    <div class="seg" id="rv-kind" role="group" aria-label="Kind"><button type="button" data-v="all" class="on" aria-pressed="true">All</button><button type="button" data-v="track" aria-pressed="false">Songs</button><button type="button" data-v="album" aria-pressed="false">Albums</button><button type="button" data-v="artist" aria-pressed="false">Artists</button></div>
+    <div class="seg" id="rv-show" role="group" aria-label="Show"><button type="button" data-v="all" class="on" aria-pressed="true">Everything</button><button type="button" data-v="missing" aria-pressed="false">Missing</button><button type="button" data-v="fixed" aria-pressed="false">Fixed</button></div>
+    <input type="search" id="rv-q" placeholder="Search names" aria-label="Search names">
+    <span class="rv-count" id="rv-count" aria-live="polite"></span>
+  </div>
+  <div class="rv-grid" id="rv-grid"></div>
+</main>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/review.js"></script>
+</body>
+</html>

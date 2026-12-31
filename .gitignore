@@ -1,0 +1,26 @@
+# Your own data and keys: never commit
+config.json
+data/
+output/
+
+# Generated test output
+fixtures/output/
+fixtures/media/
+fixtures/photos/
+fixtures/raw/
+fixtures/overrides.json
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Packaged app builds (PyInstaller)
+build/
+dist/
+
+# Logs and OS clutter
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+pandas>=3.0
+fastapi>=0.115
+uvicorn>=0.30
+pykakasi>=2.3
+tzdata>=2024.1
+pytest>=8
